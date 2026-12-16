@@ -531,6 +531,52 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .how--third .how__text { margin-top: 0; font-size: 1.08rem; color: var(--ink); }
 .how__source { margin-top: auto; padding-top: 1.4rem; font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: var(--accent); }
 @media (max-width: 960px) { .how--third { grid-template-columns: 1fr; } }
+
+@media (min-width: 961px) {
+  .hero { min-height: min(100vh, 940px); min-height: min(100svh, 940px); display: flex; flex-direction: column; }
+  .hero__meta { max-width: 48rem; }
+  .hero__inner { flex: 1; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); align-items: center; gap: clamp(1.5rem, 3vw, 3rem); padding-bottom: clamp(1.25rem, 4vh, 3rem); }
+  .hero__copy { align-self: center; padding-top: clamp(.5rem, 3vh, 2.5rem); padding-bottom: 0; }
+  .hero__title { font-size: clamp(2.6rem, min(4.6vw, 8.2vh), 4.6rem); }
+  .hero__roleline { margin-top: clamp(.9rem, 2.4vh, 1.5rem); max-width: 48rem; }
+  .hero__lead { max-width: 38rem; margin-top: clamp(.7rem, 1.8vh, 1.1rem); }
+  .hero__actions { margin-top: clamp(1.25rem, 3.5vh, 2.25rem); }
+  .hero__portrait { align-self: center; justify-self: end; max-width: min(460px, calc((100svh - 150px) * .75)); }
+}
+
+html { scroll-padding-top: 5.5rem; }
+:root { interpolate-size: allow-keywords; }
+.hero__bar.is-stuck { position: fixed; top: .75rem; left: 0; right: 0; z-index: 50; padding: .5rem .55rem .5rem 1.4rem; background: rgba(31, 29, 28, .8); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255, 255, 255, .1); border-radius: 999px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55); color: #EAF1F0; }
+.hero__nav a[aria-current="true"] { border-bottom-color: var(--gold); color: #fff; }
+@media (max-width: 760px) { .hero__bar.is-stuck { top: .5rem; padding: .4rem .4rem .4rem 1.1rem; } .hero__nav a[aria-current="true"] { color: var(--gold); } }
+@property --draw { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__bar.is-stuck { animation: barIn .4s cubic-bezier(.2, .7, .2, 1); }
+  .hero__portrait::before { -webkit-mask: conic-gradient(from 210deg, #000 var(--draw), transparent 0); mask: conic-gradient(from 210deg, #000 var(--draw), transparent 0); animation: draw 2s .35s cubic-bezier(.65, .05, .25, 1) both; }
+  .has-reveal .reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s cubic-bezier(.2, .7, .2, 1) var(--rd, 0s), transform .75s cubic-bezier(.2, .7, .2, 1) var(--rd, 0s), box-shadow .2s, border-color .2s; }
+  .has-reveal .reveal.is-in { opacity: 1; transform: none; }
+  .details::details-content { height: 0; overflow: clip; transition: height .45s cubic-bezier(.2, .7, .2, 1), content-visibility .45s allow-discrete; }
+  .details[open]::details-content { height: auto; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .browser, .phone { transition: transform .55s cubic-bezier(.2, .7, .2, 1), box-shadow .55s; }
+  .project:hover .browser { transform: translateY(-6px); box-shadow: 0 46px 80px -26px rgba(6, 18, 20, .6), 0 0 0 1px rgba(6, 18, 20, .1); }
+  .project:hover .phone { transform: translate(-6px, -12px); }
+  .project--mirrored:hover .phone { transform: translate(6px, -12px); }
+  .more__card img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .more__card:hover img { transform: scale(1.035); }
+}
+@keyframes barIn { from { opacity: 0; transform: translateY(-140%); } }
+@keyframes draw { from { --draw: 0%; } to { --draw: 100%; } }
+
+.focus--panel .focus__statement { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.focus__sub { margin-top: 1rem; font-size: 1.1rem; line-height: 1.5; color: rgba(234, 244, 245, .8); max-width: 26rem; }
+.rolegroup + .rolegroup { margin-top: 1.5rem; }
+.rolegroup__label { font-family: var(--font-head); font-weight: 600; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: .7rem; }
+.roles { display: flex; flex-wrap: wrap; gap: .55rem; }
+.roles li { white-space: nowrap; padding: .6rem 1rem; border-radius: 999px; background: rgba(110, 163, 173, .2); box-shadow: inset 0 0 0 1px rgba(234, 244, 245, .12); font-family: var(--font-head); font-weight: 600; font-size: .95rem; line-height: 1.2; color: #fff; }
+@media (max-width: 400px) { .roles li { white-space: normal; } }
+@media (min-width: 961px) { .focus.focus--panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
 </style>
 </head>
 <body id="top">
@@ -586,11 +632,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <div class="focus focus--panel">
         <div class="focus__lead">
           <h2 class="focus__title" id="richtung-titel">Was ich suche</h2>
-          <p class="focus__statement">Eine Rolle, in der ich digitale Projekte, Prozesse oder ein Marketingteam verantworte, in einem Unternehmen, einem Verband oder im öffentlichen Sektor.</p>
+          <p class="focus__statement">Digitale Projekte, Prozesse oder ein Marketingteam verantworten.</p>
+          <p class="focus__sub">In einem Unternehmen, einem Verband oder im öffentlichen Sektor.</p>
         </div>
         <div class="focus__body">
-          <p class="focus__text">Passende Rollen</p>
-          <ul class="themes" aria-label="Passende Rollen"><li>Digital Project Manager</li><li>Projektleitung Digitalisierung</li><li>Digital Transformation Manager</li><li>Digital Product Manager</li><li>Senior Marketing Manager</li><li>Teamleitung Marketing</li><li>Head of Marketing</li></ul>
+          <div class="rolegroup"><p class="rolegroup__label">Digital und Projekte</p><ul class="roles"><li>Digital Project Manager</li><li>Projektleitung Digitalisierung</li><li>Digital Transformation Manager</li><li>Digital Product Manager</li></ul></div>
+          <div class="rolegroup"><p class="rolegroup__label">Marketing</p><ul class="roles"><li>Senior Marketing Manager</li><li>Teamleitung Marketing</li><li>Head of Marketing</li></ul></div>
         </div>
       </div>
     </div>
@@ -994,6 +1041,64 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   n.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 760) set(false); });
+})();
+</script>
+
+<script>
+(function () {
+  var motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  var hero = document.querySelector('.hero'), bar = document.querySelector('.hero__bar');
+  if (hero && bar) {
+    var stuck = false;
+    var onScroll = function () {
+      var on = window.scrollY > bar.offsetHeight + 60;
+      if (on === stuck) return;
+      if (on) { hero.style.paddingTop = bar.offsetHeight + 'px'; } else { hero.style.paddingTop = ''; }
+      bar.classList.toggle('is-stuck', on); stuck = on;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+  if (!hasIO) return;
+  var links = {};
+  document.querySelectorAll('.hero__nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var a = links[e.target.id]; if (!a) return;
+      if (e.isIntersecting) { Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); }); a.setAttribute('aria-current', 'true'); }
+      else if (a.getAttribute('aria-current')) { a.removeAttribute('aria-current'); }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  if (!motion) return;
+  var figs = document.querySelectorAll('.fact__figure');
+  var count = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return; count.unobserve(e.target);
+      var el = e.target, d = el._d, t0 = null;
+      var step = function (t) {
+        if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400), v = 1 - Math.pow(1 - k, 3);
+        el.textContent = d.pre + Math.round(d.n * v).toLocaleString('de-DE') + d.post;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .6 });
+  figs.forEach(function (el) {
+    var m = el.textContent.match(/^(\D*)([\d.]+)(.*)$/); if (!m) return;
+    el._d = { pre: m[1], n: parseInt(m[2].replace(/\./g, ''), 10), post: m[3] };
+    el.textContent = m[1] + '0' + m[3]; count.observe(el);
+  });
+  document.documentElement.classList.add('has-reveal');
+  var sel = '.section__head, .focus, .how__item, .project__stage, .project__body, .station, .tools, .about__portrait, .about__content, .more__title, .more__card, .contact .wrap';
+  var reveal = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); reveal.unobserve(e.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll(sel).forEach(function (el) {
+    var sib = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); }) : [];
+    var i = sib.indexOf(el); if (i > 0) el.style.setProperty('--rd', Math.min(i, 4) * 0.09 + 's');
+    el.classList.add('reveal'); reveal.observe(el);
+  });
 })();
 </script>
 </body>
